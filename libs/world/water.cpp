@@ -110,8 +110,6 @@ void Water::render(LocalTransform* modelT, Camera* camera, float time)
     shader.set_camera_transform(camera->CP());
     shader.set_time(time);
 
-    shader.set_texture_sampler("WaterSampler", 0);
-
     glBindVertexArray(VAO);
 
     glDrawElements(GL_TRIANGLES, 6 * width * height, GL_UNSIGNED_INT, nullptr);

@@ -72,6 +72,8 @@ void MyClose(void);
 void MySpecialKeyboard(int Key, int x, int y);
 // Function invoked everytime a mouse click event is generated
 void MyMouseClick(int button, int state, int x, int y);
+// Function invoked everytime the mouse is moved
+void MyMouseMovement(int x, int y);
 // Function invoked everytime the window is resized
 void MyReshape(int w, int h);
 // Function invoked at each timer tick
@@ -100,7 +102,7 @@ void init(int argc, char* argv[])
     exit(1);
   }
 
-  glClearColor(0.25f, 0.40f, 0.49f, 1.0f);
+  glClearColor(0.52f, 0.80f, 0.91f, 1.0f);
 
   glutDisplayFunc(MyRenderScene);
   glutTimerFunc(16, Timer, 0);
@@ -108,6 +110,8 @@ void init(int argc, char* argv[])
   glutCloseFunc(MyClose);
   glutSpecialFunc(MySpecialKeyboard);
   glutMouseFunc(MyMouseClick);
+  glutPassiveMotionFunc(MyMouseMovement);
+  
   glutReshapeFunc(MyReshape);
 
   glEnable(GL_CULL_FACE);
@@ -352,6 +356,11 @@ void MyMouseClick(int button, int state, int x, int y)
     global.gui.handle_mouse_click(x, y, button);
   }
   glutPostRedisplay();
+}
+
+void MyMouseMovement(int x, int y)
+{
+  std::cout << x << " " << y << std::endl;
 }
 
 void MyReshape(int w, int h)

@@ -144,11 +144,6 @@ void World::render(LocalTransform* modelT, Camera* camera)
     shader.set_model_transform(modelT->T());
     shader.set_camera_transform(camera->CP());
 
-    shader.set_texture_sampler("GrassSampler", 0);
-    shader.set_texture_sampler("SandSampler", 1);
-    shader.set_texture_sampler("MountainSampler", 2);
-    shader.set_texture_sampler("RockSampler", 3);
-
     unsigned long n_vertices = static_cast<unsigned long>(6) * width * height;
     
     glBindVertexArray(VAO);
